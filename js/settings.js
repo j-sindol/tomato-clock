@@ -1,8 +1,8 @@
 // js/settings.js
 
-const { getStorageMulti, setStorageMulti } = require('./storage.js');
+import { getStorageMulti, setStorageMulti } from './storage.js';
 
-const DEFAULTS = {
+export const DEFAULTS = {
   workMin: 25,
   shortMin: 5,
   longMin: 15,
@@ -13,7 +13,7 @@ const DEFAULTS = {
   dailyGoal: 8,
 };
 
-async function loadSettings() {
+export async function loadSettings() {
   const saved = await getStorageMulti(Object.keys(DEFAULTS));
   const result = {};
   for (const key of Object.keys(DEFAULTS)) {
@@ -22,14 +22,6 @@ async function loadSettings() {
   return result;
 }
 
-async function saveSettings(partial) {
+export async function saveSettings(partial) {
   await setStorageMulti(partial);
-}
-
-// Dual export: CJS for Jest, browser global otherwise
-const _exports = { DEFAULTS, loadSettings, saveSettings };
-if (typeof module !== 'undefined') {
-  module.exports = _exports;
-} else {
-  Object.assign(window, _exports);
 }

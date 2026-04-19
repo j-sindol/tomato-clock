@@ -1,6 +1,6 @@
 // js/storage.js
 
-function getStorage(key) {
+export function getStorage(key) {
   return new Promise((resolve, reject) => {
     chrome.storage.local.get([key], result => {
       if (chrome.runtime.lastError) return reject(chrome.runtime.lastError);
@@ -9,7 +9,7 @@ function getStorage(key) {
   });
 }
 
-function setStorage(key, value) {
+export function setStorage(key, value) {
   return new Promise((resolve, reject) => {
     chrome.storage.local.set({ [key]: value }, () => {
       if (chrome.runtime.lastError) return reject(chrome.runtime.lastError);
@@ -18,7 +18,7 @@ function setStorage(key, value) {
   });
 }
 
-function getStorageMulti(keys) {
+export function getStorageMulti(keys) {
   return new Promise((resolve, reject) => {
     chrome.storage.local.get(keys, result => {
       if (chrome.runtime.lastError) return reject(chrome.runtime.lastError);
@@ -27,7 +27,7 @@ function getStorageMulti(keys) {
   });
 }
 
-function setStorageMulti(obj) {
+export function setStorageMulti(obj) {
   return new Promise((resolve, reject) => {
     chrome.storage.local.set(obj, () => {
       if (chrome.runtime.lastError) return reject(chrome.runtime.lastError);

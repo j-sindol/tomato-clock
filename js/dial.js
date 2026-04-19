@@ -1,12 +1,14 @@
+// js/dial.js
+
 // Convert degrees to radians
-function degToRad(deg) {
+export function degToRad(deg) {
   return (deg * Math.PI) / 180;
 }
 
 // Given a fraction (0 to 1) of elapsed time, compute the SVG path for the wedge.
 // fraction = (totalSecs - secsLeft) / totalSecs
 // Returns an SVG path string.
-function wedgePath(fraction) {
+export function wedgePath(fraction) {
   const cx = 60, cy = 60, r = 54;
   // Clamp fraction
   const f = Math.max(0, Math.min(1, fraction));
@@ -34,14 +36,14 @@ function wedgePath(fraction) {
 // Given secsLeft and totalSecs, compute the angle (in degrees) for the clock hand.
 // 0° = 12 o'clock, increases clockwise.
 // hand points to the remaining time position (same as end of empty arc).
-function handAngle(secsLeft, totalSecs) {
+export function handAngle(secsLeft, totalSecs) {
   if (totalSecs === 0) return 0;
   const fraction = secsLeft / totalSecs;  // remaining fraction
   return fraction * 360;  // 0° at top (12 o'clock), full circle = all remaining
 }
 
 // Format seconds as "MM:SS" string
-function formatTime(secsLeft) {
+export function formatTime(secsLeft) {
   const m = Math.floor(secsLeft / 60);
   const s = secsLeft % 60;
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
