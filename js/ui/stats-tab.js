@@ -60,7 +60,7 @@ async function render() {
           </div>
           <div style="width:1px;background:#f0ede6"></div>
           <div style="text-align:center">
-            <div style="font-size:22px;font-weight:800;color:var(--ewha-green)">${Math.round((timerState ? timerState.pomCount * settings.workMin : 0))} </div>
+            <div style="font-size:22px;font-weight:800;color:var(--ewha-green)">${days[days.length - 1].mins}</div>
             <div style="font-size:9px;color:#a09880">분</div>
           </div>
           <div style="width:1px;background:#f0ede6"></div>

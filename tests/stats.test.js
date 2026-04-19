@@ -9,18 +9,22 @@ global.chrome = {
   }
 };
 
-// Mock getStorage and setStorage functions
-global.getStorage = jest.fn();
-global.setStorage = jest.fn();
-
 const { todayKey, loadStatsLog, saveStatsLog, recordPomodoro, todayStats, lastNDays } = require('../js/stats.js');
+
+// Helper to set up chrome.storage.local.get mock to return a value for a key
+function mockGetStorageValue(value) {
+  chrome.storage.local.get.mockImplementation((keys, cb) => {
+    const key = Array.isArray(keys) ? keys[0] : keys;
+    cb(value !== undefined ? { [key]: value } : {});
+  });
+}
 
 beforeEach(() => {
   jest.clearAllMocks();
   chrome.runtime.lastError = null;
   chrome.storage.local.set.mockImplementation((obj, cb) => cb());
-  global.getStorage.mockResolvedValue(undefined);
-  global.setStorage.mockResolvedValue(undefined);
+  // Default: storage returns nothing
+  mockGetStorageValue(undefined);
 });
 
 describe('Stats Logic', () => {
@@ -30,34 +34,37 @@ describe('Stats Logic', () => {
   });
 
   test('loadStatsLog() returns {} when storage is empty', async () => {
-    global.getStorage.mockResolvedValue(undefined);
+    mockGetStorageValue(undefined);
     const log = await loadStatsLog();
     expect(log).toEqual({});
   });
 
   test('recordPomodoro(25) increments poms by 1 and adds 25 to mins for today', async () => {
-    global.getStorage.mockResolvedValue(undefined);
+    mockGetStorageValue(undefined);
     const result = await recordPomodoro(25);
     const key = todayKey();
     expect(result[key]).toEqual({ poms: 1, mins: 25 });
-    expect(global.setStorage).toHaveBeenCalledWith('statsLog', result);
+    expect(chrome.storage.local.set).toHaveBeenCalledWith(
+      { statsLog: result },
+      expect.any(Function)
+    );
   });
 
   test('recordPomodoro(25) called twice accumulates to poms:2, mins:50', async () => {
     const key = todayKey();
     // First call - empty storage
-    global.getStorage.mockResolvedValue(undefined);
+    mockGetStorageValue(undefined);
     const result1 = await recordPomodoro(25);
     expect(result1[key]).toEqual({ poms: 1, mins: 25 });
 
     // Second call - storage returns previous state
-    global.getStorage.mockResolvedValue(result1);
+    mockGetStorageValue(result1);
     const result2 = await recordPomodoro(25);
     expect(result2[key]).toEqual({ poms: 2, mins: 50 });
   });
 
   test('todayStats() returns {poms:0, mins:0} when no entry for today', async () => {
-    global.getStorage.mockResolvedValue(undefined);
+    mockGetStorageValue(undefined);
     const stats = await todayStats();
     expect(stats).toEqual({ poms: 0, mins: 0 });
   });

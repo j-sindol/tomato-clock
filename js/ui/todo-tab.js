@@ -85,6 +85,10 @@ function bindEvents() {
     el.addEventListener('click', async e => {
       if (e.target.dataset.checkId) return;
       const id = el.dataset.taskId;
+      // Only set active task for non-completed tasks
+      const tasks = await loadTasks();
+      const task = tasks.find(t => t.id === id);
+      if (!task || task.completed) return;
       const timerState = (await getStorage('timer')) || {};
       timerState.activeTaskId = id;
       await setStorage('timer', timerState);

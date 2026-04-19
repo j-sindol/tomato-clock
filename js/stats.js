@@ -1,5 +1,7 @@
 // js/stats.js
 
+import { getStorage, setStorage } from './storage.js';
+
 // Returns today's date string in 'YYYY-MM-DD' format
 export function todayKey() {
   return new Date().toISOString().slice(0, 10);
@@ -7,13 +9,13 @@ export function todayKey() {
 
 // Load full stats log from storage; returns {} if not found
 export async function loadStatsLog() {
-  const log = await globalThis.getStorage('statsLog');
+  const log = await getStorage('statsLog');
   return log || {};
 }
 
 // Save full stats log to storage
 export async function saveStatsLog(log) {
-  await globalThis.setStorage('statsLog', log);
+  await setStorage('statsLog', log);
 }
 
 // Record a completed pomodoro: increments today's poms by 1, adds workMin to mins

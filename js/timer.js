@@ -2,6 +2,8 @@
 // Storage key: 'timer'
 // State shape: { phase, secsLeft, pomCount, running, activeTaskId }
 
+import { getStorage, setStorage } from './storage.js';
+
 // Returns the default timer state given settings
 export function defaultTimerState(settings) {
   return {
@@ -15,13 +17,13 @@ export function defaultTimerState(settings) {
 
 // Load timer state from storage; if not found, return default state based on settings
 export async function loadTimer(settings) {
-  const saved = await globalThis.getStorage('timer');
+  const saved = await getStorage('timer');
   return saved || defaultTimerState(settings);
 }
 
 // Save timer state to storage
 export async function saveTimer(state) {
-  await globalThis.setStorage('timer', state);
+  await setStorage('timer', state);
 }
 
 // Returns the duration in seconds for a given phase based on settings
