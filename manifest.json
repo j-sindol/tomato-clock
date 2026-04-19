@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Tomato Clock",
+  "version": "1.0.0",
+  "description": "Pomodoro timer · 신돌",
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": { "128": "icons/icon128.png" }
+  },
+  "permissions": ["storage", "notifications", "alarms"],
+  "icons": { "128": "icons/icon128.png" }
+}

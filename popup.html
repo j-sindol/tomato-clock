@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=240">
+  <title>Tomato Clock</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div id="app" class="popup">
+    <div id="tab-timer" class="tab-content active"></div>
+    <div id="tab-todo" class="tab-content"></div>
+    <div id="tab-stats" class="tab-content"></div>
+    <div id="tab-settings" class="tab-content"></div>
+    <nav id="bottom-nav" class="botnav"></nav>
+  </div>
+  <script type="module" src="js/ui/nav.js"></script>
+  <script type="module" src="js/ui/timer-tab.js"></script>
+  <script type="module" src="js/ui/todo-tab.js"></script>
+  <script type="module" src="js/ui/add-task.js"></script>
+  <script type="module" src="js/ui/stats-tab.js"></script>
+  <script type="module" src="js/ui/settings-tab.js"></script>
+</body>
+</html>
