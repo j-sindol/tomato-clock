@@ -1,15 +1,19 @@
 {
   "permissions": {
     "allow": [
-      "WebFetch(domain:nelna.shop)",
-      "WebFetch(domain:www.ewha.ac.kr)",
-      "WebFetch(domain:share.google)",
-      "WebFetch(domain:www.google.com)",
-      "Bash(node:*)",
-      "Bash(npm install:*)",
-      "Bash(npx jest:*)",
-      "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git ls-tree *)",
+      "Bash(git fetch *)",
+      "Bash(git merge *)",
+      "Read(//Users/jang-yujin/Downloads/**)",
+      "Bash(xxd /Users/jang-yujin/Downloads/lmkhomflppjilljlbkpfoockmglobljl.crx)",
+      "Bash(python3 *)",
+      "Bash(unzip -o /tmp/tomato_ext.zip -d /tmp/tomato_extracted/)",
+      "Bash(cp /tmp/tomato_extracted/background.js /Users/jang-yujin/tomato-clock/)",
+      "Bash(cp /tmp/tomato_extracted/manifest.json /Users/jang-yujin/tomato-clock/)",
+      "Bash(cp /tmp/tomato_extracted/popup.css /Users/jang-yujin/tomato-clock/)",
+      "Bash(cp /tmp/tomato_extracted/popup.html /Users/jang-yujin/tomato-clock/)",
+      "Bash(cp /tmp/tomato_extracted/js/dial.js /Users/jang-yujin/tomato-clock/js/)",
+      "Bash(git add *)"
     ]
   }
 }

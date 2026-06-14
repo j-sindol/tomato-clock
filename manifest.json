@@ -1,7 +1,9 @@
 {
+"update_url": "https://clients2.google.com/service/update2/crx",
+
   "manifest_version": 3,
   "name": "Tomato Clock",
-  "version": "1.0.0",
+  "version": "1.0.7",
   "description": "Pomodoro timer · 신돌",
   "action": {
     "default_popup": "popup.html",
@@ -10,6 +12,9 @@
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     }
+  },
+  "background": {
+    "service_worker": "background.js"
   },
   "permissions": ["storage", "notifications", "alarms"],
   "icons": {

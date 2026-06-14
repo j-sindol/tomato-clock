@@ -38,8 +38,8 @@ export function wedgePath(fraction) {
 // hand points to the remaining time position (same as end of empty arc).
 export function handAngle(secsLeft, totalSecs) {
   if (totalSecs === 0) return 0;
-  const fraction = secsLeft / totalSecs;  // remaining fraction
-  return fraction * 360;  // 0° at top (12 o'clock), full circle = all remaining
+  const elapsed = (totalSecs - secsLeft) / totalSecs;
+  return elapsed * 360;
 }
 
 // Format seconds as "MM:SS" string

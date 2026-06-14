@@ -12,6 +12,7 @@ export function defaultTimerState(settings) {
     pomCount: 0,
     running: false,
     activeTaskId: null,
+    endTime: null,
   };
 }
 

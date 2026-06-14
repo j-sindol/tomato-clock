@@ -32,6 +32,7 @@ body { width: 240px; height: 400px; overflow: hidden; }
   justify-content: space-between;
   align-items: center;
   padding: 10px 12px 6px;
+  min-height: 46px;
   flex-shrink: 0;
 }
 
@@ -198,6 +199,9 @@ body { width: 240px; height: 400px; overflow: hidden; }
   transition: opacity 0.18s ease;
   pointer-events: none;
 }
+.dial-hover .dial-time-label {
+  pointer-events: auto;
+}
 .dial-wrapper:hover .dial-hover { opacity: 1; }
 .dial-time-label {
   font-size: 22px;
@@ -224,3 +228,8 @@ body { width: 240px; height: 400px; overflow: hidden; }
   gap: 8px;
 }
 .settings-label { font-size: 11px; color: #3a3020; flex: 1; }
+
+@keyframes alarmFlash {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.08; }
+}
